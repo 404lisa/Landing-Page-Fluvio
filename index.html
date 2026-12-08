@@ -159,6 +159,7 @@ form{display:flex;flex-direction:column;gap:14px;max-width:520px}
 .fields{display:flex;gap:10px;flex-wrap:wrap}
 input[type=email],input[type=text]{flex:1 1 220px;font:inherit;padding:16px 22px;border-radius:99px;border:2px solid transparent;background:var(--cream);color:var(--brown);outline:none}
 input:focus{border-color:var(--orange)}
+.fields input{min-width:0;width:0}
 .consent{display:flex;gap:10px;font-size:.85rem;opacity:.85;align-items:flex-start}
 .consent input{margin-top:4px;accent-color:var(--orange)}
 .msg{min-height:1.5em;font-weight:700;color:var(--pink)}
@@ -385,8 +386,9 @@ footer .wrap{border-top:1px solid rgba(255,246,236,.18);padding-top:28px;display
       <p class="lead" data-i18n="w_lead">Join the waitlist and we will let you know as soon as Fluvio is ready for you.</p>
       <form id="wl" novalidate>
         <div class="fields">
-          <input type="text" id="name" name="name" autocomplete="given-name" data-i18n-ph="w_name" placeholder="First name (optional)" aria-label="First name">
-          <input type="email" id="email" name="email" autocomplete="email" required data-i18n-ph="w_email" placeholder="Your email address" aria-label="Email">
+          <input type="text" id="first" name="first" autocomplete="given-name" required data-i18n-ph="w_first" placeholder="First name" aria-label="First name">
+          <input type="text" id="last" name="last" autocomplete="family-name" required data-i18n-ph="w_last" placeholder="Last name" aria-label="Last name">
+          <input type="email" id="email" name="email" autocomplete="email" required data-i18n-ph="w_email" placeholder="Your email address" aria-label="Email" style="flex-basis:100%">
         </div>
         <label class="consent"><input type="checkbox" id="consent"><span data-i18n="w_consent">I agree that Fluvio may email me about the launch. I can unsubscribe at any time.</span></label>
         <button class="btn" type="submit" data-i18n="w_btn">Join the waitlist</button>
@@ -441,11 +443,11 @@ const T = {
   team_eyebrow:"The people",team_title:"Meet the team",
   w_title:"If you feel like Sandra or Lukas, sign up and be the first to get access!",
   w_lead:"Join the waitlist and we will let you know as soon as Fluvio is ready for you.",
-  w_name:"First name (optional)",w_email:"Your email address",
+  w_first:"First name",w_last:"Last name",w_email:"Your email address",
   w_consent:"I agree that Fluvio may email me about the launch. I can unsubscribe at any time.",
   w_btn:"Join the waitlist",
   ok:"You are on the list. Thank you!",demo:"Demo mode: nothing was saved yet.",
-  err_mail:"Please enter a valid email address.",err_cons:"Please confirm the consent box.",err_net:"Something went wrong. Please try again.",
+  err_name:"Please enter your first and last name.",err_mail:"Please enter a valid email address.",err_cons:"Please confirm the consent box.",err_net:"Something went wrong. Please try again.",
   foot:"Made in St. Gallen, Switzerland"
  },
  de:{
@@ -476,11 +478,11 @@ const T = {
   team_eyebrow:"Die Menschen",team_title:"Das Team",
   w_title:"Wenn du dich in Sandra oder Lukas wiedererkennst, melde dich an und erhalte als Erste:r Zugang!",
   w_lead:"Trag dich auf die Warteliste ein. Wir melden uns, sobald Fluvio für dich bereit ist.",
-  w_name:"Vorname (optional)",w_email:"Deine E-Mail-Adresse",
+  w_first:"Vorname",w_last:"Nachname",w_email:"Deine E-Mail-Adresse",
   w_consent:"Ich bin einverstanden, dass Fluvio mir E-Mails zum Launch schickt. Ich kann mich jederzeit abmelden.",
   w_btn:"Auf die Warteliste",
   ok:"Du stehst auf der Liste. Danke!",demo:"Demo-Modus: Es wurde noch nichts gespeichert.",
-  err_mail:"Bitte gib eine gültige E-Mail-Adresse ein.",err_cons:"Bitte bestätige das Einverständnis.",err_net:"Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  err_name:"Bitte gib deinen Vor- und Nachnamen ein.",err_mail:"Bitte gib eine gültige E-Mail-Adresse ein.",err_cons:"Bitte bestätige das Einverständnis.",err_net:"Etwas ist schiefgelaufen. Bitte versuche es erneut.",
   foot:"Made in St. Gallen, Schweiz"
  }
 };
@@ -525,12 +527,14 @@ setLang(start);go(0);loop();
 const form=document.getElementById("wl"),msg=document.getElementById("msg");
 form.addEventListener("submit",async ev=>{
   ev.preventDefault();msg.className="msg";
+  const first=document.getElementById("first").value.trim(),last=document.getElementById("last").value.trim();
   const email=document.getElementById("email").value.trim();
+  if(!first||!last){msg.textContent=T[lang].err_name;msg.classList.add("err");return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent=T[lang].err_mail;msg.classList.add("err");return}
   if(!document.getElementById("consent").checked){msg.textContent=T[lang].err_cons;msg.classList.add("err");return}
   if(!FORM_ENDPOINT){msg.textContent=T[lang].ok+" ("+T[lang].demo+")";form.reset();return}
   try{
-    const data={email,name:document.getElementById("name").value.trim(),lang};
+    const data={first,last,email,lang};
     if(FORM_ENDPOINT.includes("script.google.com")){
       await fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
     }else{
