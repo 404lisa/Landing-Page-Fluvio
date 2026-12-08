@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fluvio – Your groceries, from receipt to recipe</title>
+<meta name="claude:search" content="Landing page for Fluvio, a household food-flow app that turns grocery receipts into a live pantry overview and recipes. Scroll through problem, solution, how it works and a comparison, then sign up for the waitlist. Warm cream, brown, orange and sage-green design with an English/German language switch. Similar to a startup waitlist or product launch page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fluvio turns your grocery receipts into a clear overview of your pantry – so you stop buying twice and wasting food.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6EC;
+  --peach:#FFDECB;
+  --brown:#634B44;
+  --orange:#F57C47;
+  --green:#7B9B6B;
+  --ink:#3f2f2a;
+  --radius:28px;
+  --font-head:'Hanken Grotesk','DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:var(--font-head);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+section{padding:112px 0;position:relative}
+h2{font-size:clamp(2.1rem,4.5vw,3.5rem);margin-bottom:24px}
+.lead{font-size:1.2rem;max-width:620px;opacity:.9}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(99,75,68,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Hanken Grotesk';font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.brand svg{width:36px;height:36px}
+.nav-right{display:flex;align-items:center;gap:22px}
+.nav-right a.link{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-right a.link:hover{color:var(--orange)}
+.lang{display:inline-flex;background:var(--peach);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--brown);padding:6px 13px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--brown);color:var(--cream)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--orange);color:#fff;padding:16px 30px;border-radius:99px;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 22px -8px rgba(245,124,71,.7)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(245,124,71,.8)}
+.btn.small{padding:10px 20px;font-size:.92rem;box-shadow:none}
+
+/* hero */
+.hero{padding:72px 0 120px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,8vw,6.2rem);margin-bottom:18px}
+.hero .tag{font-family:'Hanken Grotesk';font-weight:500;font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:28px}
+.hero .lead{margin-bottom:36px}
+.hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero-cta .note{font-size:.92rem;opacity:.75}
+.art{position:relative;aspect-ratio:1;max-width:520px;margin-left:auto;width:100%}
+.art .big{position:absolute;inset:0;background:var(--brown);border-radius:50%}
+.art .mid{position:absolute;left:25%;top:25%;width:50%;height:50%;background:var(--green);border-radius:50%;display:grid;place-items:center}
+.art .mid svg{width:70%;height:70%}
+.art .dot{position:absolute;right:2%;bottom:8%;width:17%;height:17%;background:var(--orange);border-radius:50%}
+
+/* problem */
+.problem{background:var(--orange);color:var(--brown)}
+.problem .display{font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px}
+.dots{position:absolute;right:8%;top:60px;width:170px;height:170px}
+.dots i{position:absolute;width:64px;height:64px;border-radius:50%}
+.dots i:nth-child(1){left:0;top:0;background:var(--peach)}
+.dots i:nth-child(2){left:86px;top:-2px;background:var(--brown)}
+.dots i:nth-child(3){left:44px;top:82px;background:var(--green)}
+.dots i:nth-child(4){left:124px;top:84px;background:var(--peach)}
+.problem .sub{margin-top:36px;font-size:1.25rem;max-width:560px;font-weight:500}
+.personas{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:64px}
+.persona{background:var(--cream);border-radius:var(--radius);padding:34px}
+.persona .who{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:'Hanken Grotesk';font-weight:800;font-size:1.4rem;color:var(--cream)}
+.persona h3{font-size:1.5rem}
+.persona p.q{font-style:italic;font-size:1.1rem;margin-bottom:14px}
+.persona ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.persona li{background:var(--peach);padding:5px 14px;border-radius:99px;font-size:.88rem;font-weight:500}
+
+/* solution */
+.solution{padding:0}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.sol-left{background:var(--green);display:grid;place-items:center;position:relative;padding:60px 28px}
+.sol-left .logo{display:flex;align-items:center;gap:6px;font-family:'Hanken Grotesk';font-weight:800;font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-.04em}
+.sol-left .logo svg{width:1.15em;height:1.15em}
+.sol-left .peach{position:absolute;right:-90px;bottom:60px;width:180px;height:180px;background:var(--peach);border-radius:50%;z-index:2}
+.sol-right{padding:90px 7vw 90px 100px;display:flex;flex-direction:column;justify-content:center}
+.sol-right h2{font-weight:500;margin-bottom:0}
+.sol-right h2 b{font-weight:800}
+
+/* how */
+.how-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.card{border-radius:var(--radius);padding:38px 34px 44px;min-height:260px;transition:transform .2s}
+.card:hover{transform:translateY(-6px)}
+.card .n{font-weight:700;font-size:1rem;margin-bottom:34px}
+.card h3{font-size:2rem;margin-bottom:12px}
+.card.c1{background:var(--peach)}
+.card.c2{background:var(--orange)}
+.card.c3{background:var(--brown);color:var(--cream)}
+
+/* prototype */
+.proto{background:var(--peach)}
+.proto-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.pills{display:flex;gap:12px;margin:30px 0 22px;flex-wrap:wrap}
+.pills span{background:var(--orange);color:#2a1612;font-weight:700;padding:12px 30px;border-radius:99px;font-size:1.05rem}
+.bar{width:84px;height:6px;background:var(--orange);border-radius:3px;margin:28px 0}
+.phones{display:flex;justify-content:center;gap:22px}
+.phone{width:240px;background:var(--cream);border:2px solid var(--brown);border-radius:34px;padding:18px 14px 12px;box-shadow:0 30px 50px -28px rgba(99,75,68,.55)}
+.phone:nth-child(2){margin-top:46px}
+.phone .ttl{font-family:'Hanken Grotesk';font-size:1.35rem;font-weight:700;margin:6px 4px 12px}
+.row{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.chip{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--peach)}
+.chip.warn{background:var(--orange);color:#fff}
+.chip.ok{background:var(--green);color:#fff}
+.recipe{background:var(--brown);color:var(--cream);border-radius:16px;padding:14px;margin-top:10px}
+.recipe small{opacity:.8;display:block;margin-top:4px;font-size:.75rem}
+.tabbar{display:flex;justify-content:space-around;margin-top:12px;padding-top:10px;border-top:1px solid rgba(99,75,68,.15);font-size:.68rem;font-weight:700}
+.tabbar span.on{color:var(--orange)}
+.scan{border:2px dashed var(--brown);border-radius:16px;padding:22px 10px;text-align:center;font-size:.85rem;margin-bottom:10px}
+
+.table{background:#fff8f2;border-radius:var(--radius);padding:30px}
+.table h3{font-size:1.5rem;margin-bottom:20px;font-weight:700}
+.trow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.trow.head div{font-family:'Hanken Grotesk';font-weight:800;text-align:center;padding:12px 6px;border-radius:12px;color:#fff;font-size:1.05rem}
+.trow.head .b{background:#34495a}
+.trow.head .f{background:var(--green)}
+.trow .label{font-weight:700;line-height:1.25}
+.trow .cell{height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;font-weight:800}
+.cell.no{background:#e9d9cd;color:#8a766d}
+.cell.part{background:#e9d9cd}
+.cell.yes{background:var(--peach);color:var(--brown)}
+.cell.yes::before{content:"✓"}
+.cell.no::before{content:"✕"}
+.cell.part::before{content:"(✓)"}
+.vs{margin-top:20px;text-align:center}
+
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:48px}
+.member{display:flex;gap:26px;align-items:center;background:var(--peach);border-radius:var(--radius);padding:28px}
+.member img{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--orange)}
+.member h3{font-size:1.45rem}
+.member .role{color:var(--orange);font-weight:700;margin:2px 0 10px}
+.member ul{list-style:none;font-size:.95rem;line-height:1.5}
+.member li+li{margin-top:2px}
+@media (max-width:900px){.team{grid-template-columns:1fr}.member{flex-direction:column;text-align:center}}
+
+/* waitlist */
+.wait{background:var(--brown);color:var(--cream);overflow:hidden}
+.wait-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.wait h2{color:var(--orange);font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.wait .lead{margin-bottom:34px;color:var(--cream)}
+form{display:flex;flex-direction:column;gap:14px;max-width:520px}
+.fields{display:flex;gap:10px;flex-wrap:wrap}
+input[type=email],input[type=text]{flex:1 1 220px;font:inherit;padding:16px 22px;border-radius:99px;border:2px solid transparent;background:var(--cream);color:var(--brown);outline:none}
+input:focus{border-color:var(--orange)}
+.consent{display:flex;gap:10px;font-size:.85rem;opacity:.85;align-items:flex-start}
+.consent input{margin-top:4px;accent-color:var(--orange)}
+.msg{min-height:1.5em;font-weight:700;color:var(--peach)}
+.msg.err{color:#ffb199}
+.wait-art{position:relative;aspect-ratio:1;max-width:400px;margin:auto;width:100%}
+.wait-art .c{position:absolute;border-radius:50%}
+.wait-art .g{inset:12% 0 0 12%;background:var(--green);display:grid;place-items:center}
+.wait-art .g svg{width:62%}
+.wait-art .p{left:0;top:42%;width:26%;height:26%;background:var(--peach)}
+.wait-art .o{right:6%;top:0;width:22%;height:22%;background:var(--orange)}
+
+footer{background:var(--brown);color:var(--cream);padding:0 0 40px}
+footer .wrap{border-top:1px solid rgba(255,246,236,.18);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;opacity:.8}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  section{padding:80px 0}
+  .hero-grid,.proto-grid,.wait-grid,.sol-grid{grid-template-columns:minmax(0,1fr)}
+  .art{margin:20px auto 0;max-width:340px}
+  .personas,.how-cards{grid-template-columns:1fr}
+  .sol-right{padding:60px 28px}
+  .sol-left{min-height:300px}
+  .sol-left .peach{right:20px;bottom:-60px}
+  .dots{display:none}
+  .nav-right a.link{display:none}
+  .wait-art{max-width:260px;order:-1}
+  .phone{width:200px}
+  .phones{gap:12px}
+  .phone:nth-child(2){margin-top:28px}
+  .nav-right{gap:10px}
+  .nav-right .btn.small{padding:9px 14px;font-size:.8rem}
+  .brand{font-size:1.4rem}
+  .wrap{padding:0 20px}
+}
+@media (max-width:480px){.phones{transform:scale(.8);transform-origin:top center;margin-bottom:-70px}.phone{width:190px}}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <g fill="#FFDECB">
+        <path d="M50 8c7 6 10 16 8 27-2 5-14 5-16 0-2-11 1-21 8-27z"/>
+        <path d="M30 20c8-2 15 3 17 10-1 5-12 8-17 5-4-4-5-11 0-15z" transform="rotate(-18 38 30)"/>
+        <path d="M70 20c-8-2-15 3-17 10 1 5 12 8 17 5 4-4 5-11 0-15z" transform="rotate(18 62 30)"/>
+      </g>
+      <g fill="#634B44">
+        <path d="M10 48h36v40a8 8 0 0 1-8 8h-4V70H22a12 12 0 0 1-12-12z"/>
+        <path d="M54 48h36v10a12 12 0 0 1-12 12H62v18a8 8 0 0 1-8 8z"/>
+        <path d="M26 74h20v8H26z"/>
+        <path d="M54 74h16v8H54z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Fluvio">
+      <svg><use href="#mark"/></svg><span>Fluvio</span>
+    </a>
+    <div class="nav-right">
+      <a class="link" href="#how" data-i18n="nav_how">How it works</a>
+      <a class="link" href="#team" data-i18n="nav_team">Team</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="btn small" href="#waitlist" data-i18n="nav_cta">Join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="hero_eyebrow">Coming soon · Switzerland</p>
+      <h1 class="display">Fluvio</h1>
+      <p class="tag" data-i18n-html="hero_tag">Your groceries,<br>from receipt to recipe.</p>
+      <p class="lead" data-i18n="hero_lead">Snap a photo of your receipt. Fluvio shows you what is in your kitchen, what is about to expire and what you can cook tonight.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#waitlist" data-i18n="hero_cta">Get early access</a>
+        <span class="note" data-i18n="hero_note">Free for households. No spam.</span>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="big"></div>
+      <div class="mid"><svg><use href="#mark"/></svg></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--brown)" data-i18n="prob_eyebrow">The problem</p>
+    <h2 class="display reveal" data-i18n-html="prob_title">Ever bought something you already had?</h2>
+    <p class="sub reveal" data-i18n="prob_sub">Shopping lists, loyalty apps, recipe apps: your groceries are scattered across everything, and nothing tells you what is actually at home.</p>
+    <div class="personas">
+      <article class="persona reveal">
+        <div class="who"><div class="avatar" style="background:var(--orange)">S</div><h3>Sandra, 42</h3></div>
+        <p class="q" data-i18n="p1_q">“Didn’t I just buy bananas already?”</p>
+        <ul>
+          <li data-i18n="t_frag">Fragmented shopping apps</li>
+          <li data-i18n="t_load">Mental load</li>
+          <li data-i18n="t_dup">Duplicate purchases</li>
+          <li data-i18n="t_coord">Poor household coordination</li>
+        </ul>
+      </article>
+      <article class="persona reveal">
+        <div class="who"><div class="avatar" style="background:var(--green)">L</div><h3>Lukas, 24</h3></div>
+        <p class="q" data-i18n="p2_q">“What can I even cook with what is in my fridge?”</p>
+        <ul>
+          <li data-i18n="t_waste">Food waste</li>
+          <li data-i18n="t_exp">Expired food</li>
+          <li data-i18n="t_money">Wasted money</li>
+          <li data-i18n="t_frust">Frustration</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="sol-grid">
+    <div class="sol-left" aria-hidden="true">
+      <div class="logo"><svg><use href="#mark"/></svg><span>luvio</span></div>
+      <div class="peach"></div>
+    </div>
+    <div class="sol-right">
+      <p class="eyebrow" data-i18n="sol_eyebrow">The solution</p>
+      <h2 class="reveal" data-i18n-html="sol_title">We help households stop buying twice &amp; wasting food by turning groceries into a <b>clear overview</b></h2>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="how_eyebrow">How it works</p>
+    <h2 data-i18n="how_title">Three ideas. One flow.</h2>
+    <div class="how-cards">
+      <div class="card c1 reveal"><div class="n">01</div><h3 data-i18n="buy">Buy</h3><p data-i18n="buy_d">Shop easy and photograph your receipt.</p></div>
+      <div class="card c2 reveal"><div class="n">02</div><h3 data-i18n="know">Know</h3><p data-i18n="know_d">See all your purchases and your pantry at a glance.</p></div>
+      <div class="card c3 reveal"><div class="n">03</div><h3 data-i18n="use">Use</h3><p data-i18n="use_d">Cook from what you already have.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section class="proto">
+  <div class="wrap proto-grid">
+    <div>
+      <p class="eyebrow" data-i18n="pro_eyebrow">The prototype</p>
+      <h2 data-i18n="pro_title">This is Fluvio</h2>
+      <div class="bar"></div>
+      <div class="pills"><span data-i18n="buy_l">buy</span><span data-i18n="know_l">know</span><span data-i18n="use_l">use</span></div>
+      <p class="lead" data-i18n="pro_lead">Automatic household food flow: from purchase to plate.</p>
+    </div>
+    <!-- PROTOTYPE SLOT: replace .phones with the prototype animation / video later -->
+    <div class="phones" aria-hidden="true">
+      <div class="phone">
+        <div class="ttl" data-i18n="ph_pantry">Pantry</div>
+        <div class="row"><span data-i18n="i_milk">Milk</span><span class="chip warn" data-i18n="e_2d">2 days</span></div>
+        <div class="row"><span data-i18n="i_eggs">Eggs</span><span class="chip ok" data-i18n="e_9d">9 days</span></div>
+        <div class="row"><span data-i18n="i_spin">Spinach</span><span class="chip warn" data-i18n="e_1d">1 day</span></div>
+        <div class="row"><span data-i18n="i_rice">Rice</span><span class="chip ok" data-i18n="e_long">long</span></div>
+        <div class="row"><span data-i18n="i_tom">Tomatoes</span><span class="chip">4 d</span></div>
+        <div class="tabbar"><span>Home</span><span>Shop</span><span class="on" data-i18n="ph_pantry_s">Pantry</span><span data-i18n="ph_rec_s">Recipes</span></div>
+      </div>
+      <div class="phone">
+        <div class="ttl" data-i18n="ph_scan">New receipt</div>
+        <div class="scan" data-i18n="ph_scan_d">📷 Photograph your receipt</div>
+        <div class="recipe"><b data-i18n="ph_rec">Spinach omelette</b><small data-i18n="ph_rec_d">Uses what expires first · 15 min</small></div>
+        <div class="recipe" style="background:var(--orange);color:#2a1612"><b data-i18n="ph_rec2">Tomato rice</b><small data-i18n="ph_rec2_d">Ready with what you have</small></div>
+        <div class="tabbar"><span>Home</span><span>Shop</span><span>Pantry</span><span class="on" data-i18n="ph_rec_s">Recipes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="team_eyebrow">The people</p>
+    <h2 data-i18n="team_title">Meet the team</h2>
+    <div class="team">
+      <article class="member reveal">
+        <img src="images/lisa-schmuki.jpg" alt="Lisa Schmuki" width="206" height="206" loading="lazy">
+        <div><h3>Lisa Schmuki</h3><p class="role" data-i18n="role">Co-Founder</p>
+        <ul><li data-i18n="l1">MBI, University of St. Gallen (HSG)</li><li data-i18n="l2">AI Specialist Freelancer, ValueOn AG</li></ul></div>
+      </article>
+      <article class="member reveal">
+        <img src="images/vanessa-hoppler.jpg" alt="Vanessa N. Hoppler" width="206" height="206" loading="lazy">
+        <div><h3>Vanessa N. Hoppler</h3><p class="role" data-i18n="role2">Co-Founder</p>
+        <ul><li data-i18n="v1">MBI, University of St. Gallen (HSG)</li><li data-i18n="v2">FinTech Certificate, HSG</li><li data-i18n="v3">Project Lead, TechClub HSG</li><li data-i18n="v4">Data Scientist, Abacus Research AG</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="wait" id="waitlist">
+  <div class="wrap wait-grid">
+    <div>
+      <h2 data-i18n-html="w_title">If you feel like Sandra or Lukas,<br>sign up and be the first to get access!</h2>
+      <p class="lead" data-i18n="w_lead">Join the waitlist and we will let you know as soon as Fluvio is ready for you.</p>
+      <form id="wl" novalidate>
+        <div class="fields">
+          <input type="text" id="name" name="name" autocomplete="given-name" data-i18n-ph="w_name" placeholder="First name (optional)" aria-label="First name">
+          <input type="email" id="email" name="email" autocomplete="email" required data-i18n-ph="w_email" placeholder="Your email address" aria-label="Email">
+        </div>
+        <label class="consent"><input type="checkbox" id="consent"><span data-i18n="w_consent">I agree that Fluvio may email me about the launch. I can unsubscribe at any time.</span></label>
+        <button class="btn" type="submit" data-i18n="w_btn">Join the waitlist</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="wait-art" aria-hidden="true">
+      <div class="c g"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+      <div class="c p"></div><div class="c o"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fluvio · Food Flow App</span>
+    <span data-i18n="foot">Made in St. Gallen, Switzerland</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- CONFIG ----------
+   Paste your form endpoint here (e.g. Formspree: https://formspree.io/f/xxxxxxx).
+   Works with Formspree/Web3Forms-style endpoints (JSON) and with a Google Apps Script web app (script.google.com).
+   While empty, the form runs in DEMO mode: nothing is sent or stored. */
+const FORM_ENDPOINT = "";
+
+const T = {
+ en:{
+  nav_how:"How it works",nav_team:"Team",nav_cta:"Join the waitlist",
+  hero_eyebrow:"Coming soon · Switzerland",
+  hero_tag:"Your groceries,<br>from receipt to recipe.",
+  hero_lead:"Snap a photo of your receipt. Fluvio shows you what is in your kitchen, what is about to expire and what you can cook tonight.",
+  hero_cta:"Get early access",hero_note:"Free for households. No spam.",
+  prob_eyebrow:"The problem",prob_title:"Ever bought something you already had?",
+  prob_sub:"Shopping lists, loyalty apps, recipe apps: your groceries are scattered across everything, and nothing tells you what is actually at home.",
+  p1_q:"“Didn’t I just buy bananas already?”",p2_q:"“What can I even cook with what is in my fridge?”",
+  t_frag:"Fragmented shopping apps",t_load:"Mental load",t_dup:"Duplicate purchases",t_coord:"Poor household coordination",
+  t_waste:"Food waste",t_exp:"Expired food",t_money:"Wasted money",t_frust:"Frustration",
+  sol_eyebrow:"The solution",
+  sol_title:"We help households stop buying twice &amp; wasting food by turning groceries into a <b>clear overview</b>",
+  how_eyebrow:"How it works",how_title:"Three ideas. One flow.",
+  buy:"Buy",buy_d:"Shop easy and photograph your receipt.",
+  know:"Know",know_d:"See all your purchases and your pantry at a glance.",
+  use:"Use",use_d:"Cook from what you already have.",
+  pro_eyebrow:"The prototype",pro_title:"This is Fluvio",buy_l:"buy",know_l:"know",use_l:"use",
+  pro_lead:"Automatic household food flow: from purchase to plate.",
+  ph_pantry:"Pantry",ph_pantry_s:"Pantry",ph_rec_s:"Recipes",
+  i_milk:"Milk",i_eggs:"Eggs",i_spin:"Spinach",i_rice:"Rice",i_tom:"Tomatoes",
+  e_1d:"1 day",e_2d:"2 days",e_9d:"9 days",e_long:"long",
+  ph_scan:"New receipt",ph_scan_d:"📷 Photograph your receipt",
+  ph_rec:"Spinach omelette",ph_rec_d:"Uses what expires first · 15 min",
+  ph_rec2:"Tomato rice",ph_rec2_d:"Ready with what you have",
+  team_eyebrow:"The people",team_title:"Meet the team",role:"Co-Founder",role2:"Co-Founder",
+  l1:"MBI, University of St. Gallen (HSG)",l2:"AI Specialist Freelancer, ValueOn AG",
+  v1:"MBI, University of St. Gallen (HSG)",v2:"FinTech Certificate, HSG",v3:"Project Lead, TechClub HSG",v4:"Data Scientist, Abacus Research AG",
+  w_title:"If you feel like Sandra or Lukas,<br>sign up and be the first to get access!",
+  w_lead:"Join the waitlist and we will let you know as soon as Fluvio is ready for you.",
+  w_name:"First name (optional)",w_email:"Your email address",
+  w_consent:"I agree that Fluvio may email me about the launch. I can unsubscribe at any time.",
+  w_btn:"Join the waitlist",
+  ok:"You are on the list. Thank you!",demo:"Demo mode: nothing was saved yet.",
+  err_mail:"Please enter a valid email address.",err_cons:"Please confirm the consent box.",err_net:"Something went wrong. Please try again.",
+  foot:"Made in St. Gallen, Switzerland"
+ },
+ de:{
+  nav_how:"So funktioniert's",nav_team:"Team",nav_cta:"Auf die Warteliste",
+  hero_eyebrow:"Bald verfügbar · Schweiz",
+  hero_tag:"Deine Einkäufe,<br>vom Kassenzettel zum Rezept.",
+  hero_lead:"Fotografiere deinen Kassenzettel. Fluvio zeigt dir, was in deiner Küche ist, was bald abläuft und was du heute Abend kochen kannst.",
+  hero_cta:"Frühzugang sichern",hero_note:"Kostenlos für Haushalte. Kein Spam.",
+  prob_eyebrow:"Das Problem",prob_title:"Schon mal etwas gekauft, das du schon hattest?",
+  prob_sub:"Einkaufslisten, Kundenkarten-Apps, Rezept-Apps: Deine Einkäufe sind überall verstreut, und nichts zeigt dir, was wirklich zu Hause ist.",
+  p1_q:"«Habe ich nicht gerade erst Bananen gekauft?»",p2_q:"«Was kann ich mit dem, was im Kühlschrank ist, überhaupt kochen?»",
+  t_frag:"Verstreute Einkaufs-Apps",t_load:"Mental Load",t_dup:"Doppelkäufe",t_coord:"Schlechte Absprache im Haushalt",
+  t_waste:"Food Waste",t_exp:"Abgelaufene Lebensmittel",t_money:"Verschwendetes Geld",t_frust:"Frust",
+  sol_eyebrow:"Die Lösung",
+  sol_title:"Wir helfen Haushalten, nicht doppelt zu kaufen und weniger Essen wegzuwerfen, indem wir Einkäufe in eine <b>klare Übersicht</b> verwandeln",
+  how_eyebrow:"So funktioniert's",how_title:"Drei Ideen. Ein Ablauf.",
+  buy:"Kaufen",buy_d:"Einfach einkaufen und den Kassenzettel fotografieren.",
+  know:"Wissen",know_d:"Alle Einkäufe und deinen Vorrat auf einen Blick sehen.",
+  use:"Nutzen",use_d:"Mit dem kochen, was du schon hast.",
+  pro_eyebrow:"Der Prototyp",pro_title:"Das ist Fluvio",buy_l:"kaufen",know_l:"wissen",use_l:"nutzen",
+  pro_lead:"Automatischer Lebensmittel-Fluss im Haushalt: vom Einkauf bis auf den Teller.",
+  ph_pantry:"Vorrat",ph_pantry_s:"Vorrat",ph_rec_s:"Rezepte",
+  i_milk:"Milch",i_eggs:"Eier",i_spin:"Spinat",i_rice:"Reis",i_tom:"Tomaten",
+  e_1d:"1 Tag",e_2d:"2 Tage",e_9d:"9 Tage",e_long:"lange",
+  ph_scan:"Neuer Kassenzettel",ph_scan_d:"📷 Kassenzettel fotografieren",
+  ph_rec:"Spinat-Omelett",ph_rec_d:"Verwertet, was zuerst abläuft · 15 Min.",
+  ph_rec2:"Tomatenreis",ph_rec2_d:"Gelingt mit dem, was du hast",
+  team_eyebrow:"Die Menschen",team_title:"Das Team",role:"Co-Gründerin",role2:"Co-Gründerin",
+  l1:"MBI, Universität St. Gallen (HSG)",l2:"KI-Spezialistin (Freelance), ValueOn AG",
+  v1:"MBI, Universität St. Gallen (HSG)",v2:"FinTech-Zertifikat, HSG",v3:"Projektleiterin, TechClub HSG",v4:"Data Scientist, Abacus Research AG",
+  w_title:"Wenn du dich in Sandra oder Lukas wiedererkennst,<br>melde dich an und erhalte als Erste:r Zugang!",
+  w_lead:"Trag dich auf die Warteliste ein. Wir melden uns, sobald Fluvio für dich bereit ist.",
+  w_name:"Vorname (optional)",w_email:"Deine E-Mail-Adresse",
+  w_consent:"Ich bin einverstanden, dass Fluvio mir E-Mails zum Launch schickt. Ich kann mich jederzeit abmelden.",
+  w_btn:"Auf die Warteliste",
+  ok:"Du stehst auf der Liste. Danke!",demo:"Demo-Modus: Es wurde noch nichts gespeichert.",
+  err_mail:"Bitte gib eine gültige E-Mail-Adresse ein.",err_cons:"Bitte bestätige das Einverständnis.",err_net:"Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  foot:"Made in St. Gallen, Schweiz"
+ }
+};
+let lang="en";
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=T[l][e.dataset.i18n]});
+  document.querySelectorAll("[data-i18n-html]").forEach(e=>{e.innerHTML=T[l][e.dataset.i18nHtml]});
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=T[l][e.dataset.i18nPh]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  document.title=l==="de"?"Fluvio – Deine Einkäufe, vom Kassenzettel zum Rezept":"Fluvio – Your groceries, from receipt to recipe";
+  try{localStorage.setItem("fluvio-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let start="en";
+try{start=localStorage.getItem("fluvio-lang")||((navigator.language||"").toLowerCase().startsWith("de")?"de":"en")}catch(e){}
+setLang(start);
+
+/* waitlist */
+const form=document.getElementById("wl"),msg=document.getElementById("msg");
+form.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg.className="msg";
+  const email=document.getElementById("email").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent=T[lang].err_mail;msg.classList.add("err");return}
+  if(!document.getElementById("consent").checked){msg.textContent=T[lang].err_cons;msg.classList.add("err");return}
+  if(!FORM_ENDPOINT){msg.textContent=T[lang].ok+" ("+T[lang].demo+")";form.reset();return}
+  try{
+    const data={email,name:document.getElementById("name").value.trim(),lang};
+    if(FORM_ENDPOINT.includes("script.google.com")){
+      await fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    }else{
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+      if(!r.ok)throw 0;
+    }
+    msg.textContent=T[lang].ok;form.reset();
+  }catch(e){msg.textContent=T[lang].err_net;msg.classList.add("err")}
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
